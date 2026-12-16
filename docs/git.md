@@ -1,9 +1,7 @@
 # Control de versiones
 
-## Ramas
-- `main`: producción. Solo recibe merges desde `develop` cuando un sprint está probado.
-- `develop`: integración.
-- `feature/<tarea>`: una rama por tarea del tablero. Se abre un PR hacia `develop` y lo revisa el otro miembro.
+## Rama
+Todo el trabajo va en una sola rama, `main`, organizado por carpetas. Lo que hay en `main` es lo que corre en la VM.
 
 ## Clave SSH de la VM (ed25519)
 ```bash
@@ -15,20 +13,18 @@ ssh -T git@github.com                     # comprueba que GitHub nos reconoce
 ## Comandos básicos
 ```bash
 git clone git@github.com:DidacEscoda-ITB2425/P0.1-ASIXc2gA-G08.git   # descarga el repo
-git switch develop && git pull                 # ponerse al día con develop
-git switch -c feature/nombre-tarea             # crear rama para una tarea
-git add fichero                                # preparar cambios para el commit
-git commit -m "Descripción del cambio"         # guardar los cambios en el historial local
-git push -u origin feature/nombre-tarea        # subir la rama a GitHub
+git pull                                       # trae los cambios del compañero antes de empezar
+git add fichero                                # prepara los cambios para el commit
+git commit -m "Descripción del cambio"         # guarda los cambios en el historial local
+git push                                       # sube los commits a main en GitHub
 ```
-Después se abre el Pull Request en GitHub hacia `develop` y lo revisa el compañero.
+Si `git push` se rechaza porque el compañero ha subido algo antes, hacer `git pull` (fusiona sus cambios), resolver conflictos si los hay y volver a hacer `git push`.
 
 ## Subida a producción
-1. PR de `develop` a `main`, revisado por los dos.
-2. En la VM:
+En la VM:
 ```bash
 cd ~/P0.1-ASIXc2gA-G08
-git switch main && git pull                    # trae la versión de producción
+git pull                                            # trae la última versión de main
 cd configs/docker && docker compose up -d --build   # (sprints 2-3) recrea los contenedores
 ```
 

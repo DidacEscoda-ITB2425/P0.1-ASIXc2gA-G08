@@ -34,7 +34,7 @@ Arquitectura final (sprints 2 y 3, todo con Docker en local en una sola VM, red 
 - Una sola VM de producción; GitHub sincroniza el trabajo.
 
 ## Gestión (pesa mucho en la rúbrica)
-- GitHub: ramas main (producción), develop, feature/*. Cada PR lo revisa el otro miembro. La VM se autentica en GitHub con clave SSH ed25519. Documentar git add/commit/push/pull/clone y la subida a producción.
+- GitHub: una sola rama, main, organizada por carpetas (decisión del equipo; sin develop ni feature/*). La VM se autentica en GitHub con clave SSH ed25519. Documentar git add/commit/push/pull/clone y la subida a producción.
 - ProofHub: tablero Backlog / To do / In progress / Review / Done, tareas con responsable y estimación en horas.
 - Actas en Markdown (actas/) de cada sprint planning y sprint review, con captura de ProofHub.
 - Documentación en árbol Markdown (docs/).

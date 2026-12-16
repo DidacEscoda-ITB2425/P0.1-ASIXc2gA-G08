@@ -28,5 +28,5 @@ joc-de-proves/    pruebas, resultados y scripts/
 actas/            actas de sprint planning y sprint review
 ```
 
-## Ramas
-`main` (producción) · `develop` (integración) · `feature/*` (una por tarea, con PR hacia `develop` revisado por el otro miembro).
+## Rama
+Una sola rama, `main`, organizada por carpetas. Ver [control de versiones](docs/git.md).
