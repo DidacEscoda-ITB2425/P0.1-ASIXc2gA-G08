@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <!-- Placeholder provisional: sustituir por el preview.svg del enunciado -->
+  <rect width="300" height="200" fill="#eee" stroke="#bbb"/>
+  <text x="150" y="105" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#888">Clica per triar una imatge</text>
+</svg>
