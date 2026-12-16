@@ -1,4 +1,4 @@
-# 01. Flujo de trabajo con Git y GitHub
+# Control de versiones
 
 ## Ramas
 - `main`: producción. Solo recibe merges desde `develop` cuando un sprint está probado.
@@ -29,5 +29,7 @@ Después se abre el Pull Request en GitHub hacia `develop` y lo revisa el compa�
 ```bash
 cd ~/P0.1-ASIXc2gA-G08
 git switch main && git pull                    # trae la versión de producción
-cd docker && docker compose up -d --build      # (sprints 2-3) recrea los contenedores
+cd configs/docker && docker compose up -d --build   # (sprints 2-3) recrea los contenedores
 ```
+
+> Pendiente: capturas en `img/` (prefijo `git-`): clave en GitHub, `ssh -T`, `clone`, `push` y `log`.

@@ -1,5 +1,5 @@
 # Arquitectura de los sprints 2 y 3: 7 contenedores en una red bridge.
-# Arranque: cd docker && cp .env.example .env && docker compose up -d --build
+# Arranque: cd configs/docker && cp .env.example .env && docker compose up -d --build
 
 services:
   s1:
@@ -20,7 +20,7 @@ services:
     build: ./php
     container_name: s2
     volumes:
-      - ../src/extagram.php:/var/www/html/extagram.php:ro
+      - ../web/extagram.php:/var/www/html/extagram.php:ro
     networks:
       extagram_net:
         ipv4_address: 172.30.0.12
@@ -30,7 +30,7 @@ services:
     build: ./php
     container_name: s3
     volumes:
-      - ../src/extagram.php:/var/www/html/extagram.php:ro
+      - ../web/extagram.php:/var/www/html/extagram.php:ro
     networks:
       extagram_net:
         ipv4_address: 172.30.0.13
@@ -40,7 +40,7 @@ services:
     build: ./php
     container_name: s4
     volumes:
-      - ../src/upload.php:/var/www/html/upload.php:ro
+      - ../web/upload.php:/var/www/html/upload.php:ro
       - uploads:/var/www/html/uploads
     networks:
       extagram_net:
@@ -51,7 +51,15 @@ services:
     image: nginx:alpine
     container_name: s5
     volumes:
-      - uploads:/usr/share/nginx/html:ro
+      # nocopy: que nginx no copie su index.html/50x.html al volumen (lo dejaría
+      # propiedad de root y S4 no podría escribir). S4 se crea antes y lo inicializa.
+      - type: volume
+        source: uploads
+        target: /usr/share/nginx/html
+        read_only: true
+        volume:
+          nocopy: true
+    depends_on: [s4]
     networks:
       extagram_net:
         ipv4_address: 172.30.0.15
@@ -60,7 +68,7 @@ services:
     image: nginx:alpine
     container_name: s6
     volumes:
-      - ../src/static:/usr/share/nginx/html:ro
+      - ../web/static:/usr/share/nginx/html:ro
     networks:
       extagram_net:
         ipv4_address: 172.30.0.16
@@ -71,7 +79,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
-      - ../db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ../bbdd/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
       - dbdata:/var/lib/mysql
     networks:
       extagram_net:

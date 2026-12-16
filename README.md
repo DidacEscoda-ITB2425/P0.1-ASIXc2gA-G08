@@ -1,52 +1,32 @@
-# P0.1 Desplegament aplicació extagram (G08)
+# P0.1-ASIXc2gA-G08
 
-Proyecto intermodular del módulo 0379 (ASIX, ITB). Desplegamos **extagram**, una aplicación PHP para publicar un texto con una imagen, sobre NGINX + PHP-FPM + MySQL, primero en una sola máquina (sprint 1) y después separada en 7 contenedores Docker con proxy inverso y balanceo (sprints 2 y 3).
+Despliegue de la aplicación extagram (Módulo 0379, ITB).
+Grupo G08. Entorno: Isard VDI (Ubuntu Server 26.04 LTS).
 
-## Equipo
-
-| Rol | Responsabilidad |
-|---|---|
-| Persona A | Infraestructura y red (VM, NGINX, Docker, esquema de red) |
-| Persona B | Aplicación y datos (PHP, MySQL, pruebas) |
-
-Cada Pull Request lo revisa el miembro que no lo ha escrito.
-
-## Arquitectura final (sprints 2 y 3)
-
-| Servidor | Contenedor | Imagen | IP | Función |
-|---|---|---|---|---|
-| S1 | s1 | nginx:alpine | 172.30.0.11 | Proxy inverso (80/443), balancea S2/S3 |
-| S2 | s2 | php:8.4-fpm + mysqli | 172.30.0.12 | extagram.php |
-| S3 | s3 | php:8.4-fpm + mysqli | 172.30.0.13 | extagram.php |
-| S4 | s4 | php:8.4-fpm + mysqli | 172.30.0.14 | upload.php, guarda en `uploads/` |
-| S5 | s5 | nginx:alpine | 172.30.0.15 | Sirve las imágenes subidas (storage.extagram.itb) |
-| S6 | s6 | nginx:alpine | 172.30.0.16 | Sirve style.css y preview.svg (static.extagram.itb) |
-| S7 | s7 | mysql:8.4 | 172.30.0.17 | Base de datos (db.extagram.itb) |
-
-## Estructura del repositorio
-
-```
-README.md            este fichero
-CLAUDE.md            contexto del proyecto para el asistente
-docs/                documentación técnica en Markdown
-actas/               actas de sprint planning y sprint review (+ img/ con capturas de ProofHub)
-src/                 código de la aplicación (extagram.php, upload.php, static/)
-db/init.sql          creación de la base de datos, usuario y tabla
-sprint1/nginx/       configuración de NGINX del MVP en una sola máquina
-docker/              docker-compose, Dockerfile de PHP y configuración del proxy S1
-```
+## Arquitectura
+extagram es una aplicación PHP para publicar un texto con una imagen (MySQL). En el sprint 1 corre en una sola máquina (NGINX + PHP-FPM + MySQL). En los sprints 2 y 3 se separa en 7 contenedores Docker en una red bridge `172.30.0.0/24`: proxy inverso S1, PHP S2/S3 (balanceados), subidas S4, imágenes S5, estáticos S6 y base de datos S7.
 
 ## Documentación
+- [Arquitectura](docs/arquitectura.md)
+- [Análisis](docs/analisi.md)
+- [Red e IPs](docs/xarxa-ips.md)
+- Servidores: [Sprint 1 (MVP)](docs/servidors/sprint1-mvp.md) · [S1 proxy](docs/servidors/s1-proxy.md) · [S2/S3 PHP](docs/servidors/s2-s3-php.md) · [S4 subidas](docs/servidors/s4-upload.md) · [S5 storage](docs/servidors/s5-storage.md) · [S6 static](docs/servidors/s6-static.md) · [S7 BBDD](docs/servidors/s7-bbdd.md)
+- [Control de versiones](docs/git.md)
+- [Manual de usuario](docs/manual-usuari.md)
+- [Manual de administrador](docs/manual-administrador.md)
+- [Juego de pruebas](joc-de-proves/proves.md) · [Resultados](joc-de-proves/resultats.md)
+- [Actas de los sprints](actas/)
 
-1. [Análisis](docs/00-analisis.md)
-2. [Flujo de trabajo con Git](docs/01-git.md)
-3. [Sprint 1: instalación en una máquina](docs/02-sprint1-instalacion.md)
-4. [Docker](docs/03-docker.md)
-5. [Esquema de red](docs/04-esquema-red.md)
-6. [Pruebas](docs/05-pruebas.md)
+## Estructura del repositorio
+```
+docs/             documentación (servidors/ y img/ con las capturas)
+configs/web/      código de la aplicación (extagram.php, upload.php, static/)
+configs/bbdd/     init.sql
+configs/sprint1/  NGINX del MVP en una sola máquina
+configs/docker/   docker-compose.yml, php/Dockerfile, s1-proxy/, certs/
+joc-de-proves/    pruebas, resultados y scripts/
+actas/            actas de sprint planning y sprint review
+```
 
 ## Ramas
-
-- `main`: producción. Lo que hay aquí es lo que corre en la VM.
-- `develop`: integración. Las features se fusionan aquí tras la revisión.
-- `feature/*`: una rama por tarea, con PR hacia `develop`.
+`main` (producción) · `develop` (integración) · `feature/*` (una por tarea, con PR hacia `develop` revisado por el otro miembro).

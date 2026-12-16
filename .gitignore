@@ -1,8 +1,8 @@
 # Secretos de Docker: contraseñas reales (se sube solo .env.example)
-docker/.env
+configs/docker/.env
 
 # Claves privadas del certificado autofirmado (el .crt sí se puede subir)
-docker/certs/*.key
+configs/docker/certs/*.key
 
 # Ficheros del sistema y de editores
 .DS_Store

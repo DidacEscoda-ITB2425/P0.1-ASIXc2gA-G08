@@ -1,4 +1,4 @@
-# 00. Análisis
+# Análisis
 
 > Pendiente de completar en el sprint 1.
 
@@ -9,6 +9,7 @@ Aplicación PHP con dos scripts: `extagram.php` (formulario + listado de posts) 
 - Publicar un texto con una imagen y verlo en la portada.
 - Alta disponibilidad de la parte que ejecuta `extagram.php` (S2/S3).
 - Separar subidas (S4), imágenes (S5), estáticos (S6) y base de datos (S7).
+- Fuera de alcance (P0.2): seguridad, caída de la BBDD o del servidor de imágenes.
 
 ## Decisiones técnicas
 | Decisión | Motivo |
@@ -21,3 +22,4 @@ Aplicación PHP con dos scripts: `extagram.php` (formulario + listado de posts) 
 - La imagen `php:fpm` no trae `mysqli`.
 - Límites de subida de NGINX y PHP demasiado bajos por defecto.
 - Permisos de `uploads/` (debe ser de `www-data`).
+- Puertos ocupados por los servicios nativos del sprint 1 al pasar a Docker.

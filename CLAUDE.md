@@ -40,19 +40,23 @@ Arquitectura final (sprints 2 y 3, todo con Docker en local en una sola VM, red 
 - Documentación en árbol Markdown (docs/).
 
 ## Estructura del repositorio
+Inspirada en el repo del proyecto anterior (P0.0-ASIXc2gA-G08), adaptada a extagram:
 ```
 README.md
-docs/ 00-analisis.md 01-git.md 02-sprint1-instalacion.md 03-docker.md 04-esquema-red.md 05-pruebas.md red/
+docs/ arquitectura.md analisi.md xarxa-ips.md git.md manual-usuari.md manual-administrador.md
+      servidors/ sprint1-mvp.md s1-proxy.md s2-s3-php.md s4-upload.md s5-storage.md s6-static.md s7-bbdd.md
+      img/ (capturas)
+configs/ web/ extagram.php upload.php static/style.css static/preview.svg
+         bbdd/init.sql
+         sprint1/extagram.conf
+         docker/ docker-compose.yml .env.example php/Dockerfile s1-proxy/extagram.conf certs/
+joc-de-proves/ proves.md resultats.md scripts/proves.sh
 actas/ sprintN-planning.md sprintN-review.md img/
-src/ extagram.php upload.php static/style.css static/preview.svg
-db/init.sql
-sprint1/nginx/extagram.conf
-docker/ docker-compose.yml .env.example php/Dockerfile s1-proxy/extagram.conf certs/
 ```
-No subir: docker/.env ni docker/certs/*.key (van en .gitignore).
+No subir: configs/docker/.env ni configs/docker/certs/*.key (van en .gitignore).
 
 ## Código y esquema del enunciado
-Base de datos (db/init.sql):
+Base de datos (configs/bbdd/init.sql):
 ```sql
 CREATE DATABASE extagram_db;
 CREATE USER 'extagram_admin'@'%' IDENTIFIED BY 'pass123';
